@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070608">
+<title>Slash commands for your photos | marcelgrau</title>
+<meta name="description" content="Every slash command from the videos, with the exact ChatGPT prompt ready to copy. One photo, a completely different shot each time.">
+<meta property="og:title" content="One photo. 15 slash commands.">
+<meta property="og:description" content="Attach a photo in ChatGPT, type the command, send.">
+<meta property="og:image" content="assets/netflix-after.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter+Tight:wght@200;400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#070608;--ink:#f4f2ee;--mute:#8f8b95;--dim:#5d5a63;--y:#FFE500;
+  --hair:rgba(255,255,255,.07);--hair2:rgba(255,255,255,.12);--shell:rgba(255,255,255,.028);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --sans:"Helvetica Neue","Inter Tight",Helvetica,system-ui,sans-serif;
+  --serif:"EB Garamond",Garamond,"Apple Garamond",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mesh{position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 18% 8%,rgba(255,229,0,.13),transparent 70%),
+    radial-gradient(30% 28% at 88% 30%,rgba(122,92,255,.12),transparent 70%),
+    radial-gradient(34% 30% at 50% 100%,rgba(255,120,40,.08),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* nav isla */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:18px;
+  padding:8px 8px 8px 20px;border-radius:999px;background:rgba(14,13,16,.62);border:1px solid var(--hair2);
+  backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);white-space:nowrap}
+.logo{font-weight:800;letter-spacing:-.035em;font-size:16px}
+.logo i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--y);letter-spacing:0;font-size:18px}
+.nav a{color:var(--mute);text-decoration:none;font-size:13px;transition:color .5s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav .kw{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:var(--y);color:#111;font-weight:700;font-size:12px}
+
+/* hero */
+.hero{min-height:100dvh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:130px 0 90px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--hair2);
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.eyebrow b{width:6px;height:6px;border-radius:50%;background:var(--y);box-shadow:0 0 12px var(--y)}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.92;letter-spacing:-.055em;font-weight:800;margin:26px 0 26px}
+h1 .thin{font-weight:200;letter-spacing:-.04em}
+h1 i,h2 i{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--y)}
+.lede{color:var(--mute);font-size:18px;line-height:1.55;max-width:42ch;margin:0 0 34px;font-weight:400}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:7px 7px 7px 24px;border-radius:999px;background:var(--y);color:#111;
+  font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 14px 50px rgba(255,229,0,.22);
+  transition:transform .6s var(--ease)}
+.cta .ic{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.1);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.cta:hover .ic{transform:translate(2px,-2px) scale(1.06)}
+.cta:active{transform:scale(.97)}
+.ghost{display:inline-flex;align-items:center;gap:10px;color:var(--mute);text-decoration:none;font-size:14px;margin-left:18px;transition:color .5s var(--ease)}
+.ghost:hover{color:var(--ink)}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:relative;justify-self:center;width:min(330px,80vw)}
+.device{padding:9px;border-radius:46px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
+  border:1px solid var(--hair2);box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.6) inset}
+.device video{width:100%;border-radius:38px;display:block;background:#000}
+.composer{position:absolute;left:-58px;bottom:70px;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 9px;
+  border-radius:999px;background:rgba(22,21,25,.86);border:1px solid var(--hair2);box-shadow:0 30px 60px rgba(0,0,0,.6);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:rotate(-3deg);min-width:230px}
+.composer img{width:34px;height:34px;border-radius:10px;object-fit:cover}
+.composer .typed{font-size:15px;font-weight:500;flex:1;white-space:nowrap}
+.composer .caret{display:inline-block;width:2px;height:17px;background:#0a84ff;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.composer .send{width:30px;height:30px;border-radius:50%;background:#0a84ff;display:grid;place-items:center;color:#fff}
+@keyframes blink{50%{opacity:0}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--hair);overflow:hidden;padding:18px 0;margin:0 -28px 120px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite}
+.track span{font-size:clamp(22px,3vw,34px);font-weight:200;letter-spacing:-.03em;color:var(--dim)}
+.track span:nth-child(3n){font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mute)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* seccions */
+.sec{padding:0 0 130px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+h2{font-size:clamp(36px,5vw,64px);line-height:.96;letter-spacing:-.05em;font-weight:800;margin:18px 0 0}
+.sec-head p{color:var(--mute);max-width:36ch;line-height:1.55;margin:0;font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{padding:6px;border-radius:28px;background:var(--shell);border:1px solid var(--hair)}
+.step>div{height:100%;border-radius:22px;padding:26px 22px 24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.step .n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--y);line-height:1}
+.step h4{margin:30px 0 8px;font-size:17px;letter-spacing:-.025em;font-weight:700}
+.step p{margin:0;color:var(--mute);font-size:14px;line-height:1.55;font-weight:400}
+
+/* biblioteca */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chip{padding:10px 17px;border-radius:999px;border:1px solid var(--hair2);background:transparent;color:var(--mute);font-size:13.5px;cursor:pointer;
+  transition:all .5s var(--ease)}
+.chip.on{background:var(--ink);color:#111;border-color:var(--ink)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--hair2);color:var(--mute)}
+.search input{background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:14px;width:150px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{all:unset;cursor:pointer;display:block}
+.card.hide{display:none}
+.shell{display:block;padding:6px;border-radius:30px;background:var(--shell);border:1px solid var(--hair);transition:transform .8s var(--ease),border-color .8s var(--ease)}
+.core{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#111;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.core .after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.core .before{position:absolute;right:12px;top:12px;width:27%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.5);transform:rotate(3deg);transition:transform .9s var(--ease)}
+.core::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(5,5,7,.92))}
+.meta{position:absolute;left:18px;right:60px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:5px}
+.meta .cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--y)}
+.meta .name{font-size:23px;font-weight:700;letter-spacing:-.035em;word-break:break-word}
+.meta .note{font-size:13px;color:#bdb9c2;line-height:1.4;font-weight:400}
+.open{position:absolute;right:14px;bottom:16px;z-index:1;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:all .7s var(--ease)}
+.card:hover .shell{transform:translateY(-4px);border-color:var(--hair2)}
+.card:hover .after{transform:scale(1.04)}
+.card:hover .before{transform:rotate(0deg) scale(1.04)}
+.card:hover .open{background:var(--y);color:#111;transform:translate(2px,-2px)}
+
+/* setup */
+.setup{padding:8px;border-radius:40px;background:linear-gradient(140deg,rgba(255,229,0,.2),rgba(255,255,255,.04) 40%,rgba(122,92,255,.14));}
+.setup>div{border-radius:32px;background:#0c0b0e;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.setup ol{margin:26px 0 30px;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.setup li{counter-increment:s;display:flex;gap:14px;color:var(--mute);line-height:1.5;font-weight:400}
+.setup li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--hair2);display:grid;place-items:center;
+  font-size:12px;color:var(--ink)}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+  line-height:1.65;color:#cfcbd4;background:rgba(255,255,255,.025);border:1px solid var(--hair);border-radius:20px;padding:20px;overflow:auto}
+.setup pre{max-height:420px}
+
+.fall{margin-top:18px;border-top:1px solid var(--hair);padding-top:14px}
+.fall summary{cursor:pointer;color:var(--mute);font-size:14px;list-style:none}
+.fall summary::before{content:'+ ';color:var(--y)}
+.fall[open] summary::before{content:'2  '}
+.fall p{color:var(--dim);font-size:13px;margin:10px 0 8px}
+.fall pre{max-height:220px;margin:0 0 12px}
+
+/* outro */
+.outro{text-align:center;padding:40px 0 150px}
+.outro h2{font-size:clamp(40px,6vw,84px)}
+.outro p{color:var(--mute);margin:22px auto 34px;max-width:46ch;line-height:1.55;font-weight:400}
+footer{border-top:1px solid var(--hair);padding:30px 0 50px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+
+/* modal */
+.sheet{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:rgba(5,5,7,.72);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.sheet.on{opacity:1;pointer-events:auto}
+.panel{width:min(1000px,100%);max-height:calc(100dvh - 48px);overflow:auto;padding:7px;border-radius:36px;background:rgba(255,255,255,.04);
+  border:1px solid var(--hair2);transform:translateY(40px) scale(.98);transition:transform .8s var(--ease)}
+.sheet.on .panel{transform:none}
+.panel>div{border-radius:30px;background:#0d0c0f;display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.compare{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:2/3;background:#111;touch-action:none;cursor:ew-resize;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .b{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.compare .knob{position:absolute;top:50%;left:var(--p,50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;
+  transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.compare .tag{position:absolute;bottom:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+.compare .tl{left:12px;background:rgba(0,0,0,.6)}
+.compare .tr{right:12px;background:var(--y);color:#111}
+.pbody{padding:14px 10px 10px 0;display:flex;flex-direction:column}
+.pbody .cat{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--y)}
+.pbody h3{font-size:clamp(30px,4vw,44px);letter-spacing:-.05em;margin:10px 0 10px;font-weight:800;word-break:break-word}
+.pbody .note{color:var(--mute);line-height:1.55;margin:0 0 8px;font-weight:400}
+.pbody .tip{color:var(--y);font-size:13.5px;margin:0 0 14px}
+
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.x{position:absolute;top:30px;right:30px;width:44px;height:44px;border-radius:50%;border:1px solid var(--hair2);background:rgba(20,19,23,.8);
+  cursor:pointer;display:grid;place-items:center;z-index:6}
+.toast{position:fixed;left:50%;bottom:28px;z-index:7;transform:translate(-50%,24px);opacity:0;background:var(--y);color:#111;font-weight:700;
+  padding:13px 22px;border-radius:999px;transition:all .6s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* entrada */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.track{animation:none}}
+
+@media(max-width:900px){
+  .wrap{padding:0 16px}
+  .nav{top:12px;gap:12px;padding:7px 7px 7px 16px}
+  .nav a.lk{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:96px 0 70px;gap:44px}
+  .stage{order:-1;width:min(290px,76vw)}
+  .composer{left:50%;bottom:-24px;transform:translateX(-50%);min-width:240px}
+  .ghost{margin:18px 0 0;display:flex}
+  .marquee{margin:0 -16px 90px}
+  .sec{padding-bottom:96px}
+  .steps{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .search{margin-left:0;width:100%}
+  .search input{width:100%}
+  .setup>div{grid-template-columns:1fr;padding:28px 20px;gap:10px}
+  .panel>div{grid-template-columns:1fr;padding:12px;gap:16px}
+  .pbody{padding:6px}
+  .sheet{padding:0;place-items:end center}
+  .panel{border-radius:30px 30px 0 0;max-height:94dvh}
+  .x{top:auto;bottom:calc(94dvh - 58px);right:16px}
+}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="mesh"></div><div class="grain"></div>
+
+<nav class="nav">
+  <span class="logo">marcel<i>grau</i></span>
+  <a class="lk" href="#library">Library</a>
+  <a class="lk" href="#help">Not working?</a>
+  <span class="kw">You commented SLASH</span>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="reveal">
+      <span class="eyebrow"><b></b>The command library</span>
+      <h1>Type a slash.<br><span class="thin">Get a</span> <i>new photo.</i></h1>
+      <p class="lede">Attach a photo of yourself in ChatGPT, type a command like /clones and send. That is it, no setup.
+        Every command from the videos is here, and new ones land on this same link.</p>
+      <a class="cta" href="#library">Open the library <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="ghost" href="#help">Not working? Fix it here <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="stage reveal" style="--d:150ms">
+      <div class="device"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></div>
+      <div class="composer">
+        <img src="assets/netflix-before.jpg" alt="">
+        <span class="typed"><span id="typed">/netflix</span><span class="caret"></span></span>
+        <span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="track"><span>/netflix</span><span>/spotify</span><span>/droneview</span><span>/pov /wide /motionblur</span><span>/camerashake /directflash</span><span>/cinematicphoto</span><span>/paparazzieditorial</span><span>/gritty y2k fashion</span><span>/sza</span><span>/motiontrail</span><span>/clones</span><span>/miniatureself</span><span>/lego</span><span>/wormseye</span><span>/golfholepov</span><span>/netflix</span><span>/spotify</span><span>/droneview</span><span>/pov /wide /motionblur</span><span>/camerashake /directflash</span><span>/cinematicphoto</span><span>/paparazzieditorial</span><span>/gritty y2k fashion</span><span>/sza</span><span>/motiontrail</span><span>/clones</span><span>/miniatureself</span><span>/lego</span><span>/wormseye</span><span>/golfholepov</span></div></div>
+
+  <section class="sec">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><b></b>How it works</span><h2>Photo, slash, <i>send.</i></h2></div>
+      <p>Works on the free plan of ChatGPT. Free accounts have a daily image limit, so pick your favourites first.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div><span class="n">01</span><h4>Pick a photo</h4><p>One person, face visible, full outfit. Street fit pics work best.</p></div></div>
+      <div class="step reveal" style="--d:80ms"><div><span class="n">02</span><h4>Attach it</h4><p>Open a new chat in ChatGPT and attach the photo.</p></div></div>
+      <div class="step reveal" style="--d:160ms"><div><span class="n">03</span><h4>Type the command</h4><p>Write the slash and the name, for example /netflix, and send it.</p></div></div>
+      <div class="step reveal" style="--d:240ms"><div><span class="n">04</span><h4>Run the next one</h4><p>Same photo, new slash. That is exactly what you saw in the video.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="library">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow"><b></b>15 commands</span><h2>The <i>library.</i></h2></div>
+      <p>Tap any command to compare before and after, copy it, and grab the full prompt if you ever need it.</p>
+    </div>
+    <div class="tools reveal"><button class="chip on" data-cat="All">All</button><button class="chip" data-cat="Apps">Apps</button><button class="chip" data-cat="Camera">Camera</button><button class="chip" data-cat="Editorial">Editorial</button><button class="chip" data-cat="Iconic">Iconic</button><button class="chip" data-cat="Playful">Playful</button>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="q" type="search" placeholder="Search /command" autocomplete="off"></label>
+    </div>
+    <div class="grid">
+      <button class="card reveal" data-id="netflix" data-cat="Apps" style="--d:0ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/netflix-after.jpg" alt="/netflix result" decoding="async">
+          <img class="before" src="assets/netflix-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Apps</span>
+            <span class="name">/netflix</span>
+            <span class="note">You as the lead of a Netflix original. Poster, title, trending row.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="spotify" data-cat="Apps" style="--d:80ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/spotify-after.jpg" alt="/spotify result" decoding="async">
+          <img class="before" src="assets/spotify-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Apps</span>
+            <span class="name">/spotify</span>
+            <span class="note">Your photo as the cover of the song playing right now.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="droneview" data-cat="Camera" style="--d:160ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/droneview-after.jpg" alt="/droneview result" decoding="async">
+          <img class="before" src="assets/droneview-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Camera</span>
+            <span class="name">/droneview</span>
+            <span class="note">The same spot from a drone high above, you tiny in the middle.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="povwide" data-cat="Camera" style="--d:0ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/povwide-after.jpg" alt="/pov /wide /motionblur result" decoding="async">
+          <img class="before" src="assets/povwide-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Camera</span>
+            <span class="name">/pov /wide /motionblur</span>
+            <span class="note">Ultra wide lens in your face, motion blur on the edges.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="camerashake" data-cat="Camera" style="--d:80ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/camerashake-after.jpg" alt="/camerashake /directflash result" decoding="async">
+          <img class="before" src="assets/camerashake-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Camera</span>
+            <span class="name">/camerashake /directflash</span>
+            <span class="note">Night, direct flash, shaken camera. Sharp you, smeared city.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="cinematicphoto" data-cat="Editorial" style="--d:160ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/cinematicphoto-after.jpg" alt="/cinematicphoto result" decoding="async">
+          <img class="before" src="assets/cinematicphoto-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Editorial</span>
+            <span class="name">/cinematicphoto</span>
+            <span class="note">Relit like a movie still. Golden beams, hard shadows.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="paparazzieditorial" data-cat="Editorial" style="--d:0ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/paparazzieditorial-after.jpg" alt="/paparazzieditorial result" decoding="async">
+          <img class="before" src="assets/paparazzieditorial-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Editorial</span>
+            <span class="name">/paparazzieditorial</span>
+            <span class="note">Walking out while a wall of photographers fires at you.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="grittyy2k" data-cat="Editorial" style="--d:80ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/grittyy2k-after.jpg" alt="/gritty y2k fashion result" decoding="async">
+          <img class="before" src="assets/grittyy2k-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Editorial</span>
+            <span class="name">/gritty y2k fashion</span>
+            <span class="note">A worn early 2000s fashion magazine with you on the cover.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="sza" data-cat="Iconic" style="--d:160ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/sza-after.jpg" alt="/sza result" decoding="async">
+          <img class="before" src="assets/sza-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Iconic</span>
+            <span class="name">/sza</span>
+            <span class="note">The SOS cover. Alone on a diving board over open ocean.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="motiontrail" data-cat="Iconic" style="--d:0ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/motiontrail-after.jpg" alt="/motiontrail result" decoding="async">
+          <img class="before" src="assets/motiontrail-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Iconic</span>
+            <span class="name">/motiontrail</span>
+            <span class="note">Ghost copies of you trailing behind like a long exposure.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="clones" data-cat="Playful" style="--d:80ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/clones-after.jpg" alt="/clones result" decoding="async">
+          <img class="before" src="assets/clones-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Playful</span>
+            <span class="name">/clones</span>
+            <span class="note">Five of you in the same shot, each doing something different.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="miniatureself" data-cat="Playful" style="--d:160ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/miniatureself-after.jpg" alt="/miniatureself result" decoding="async">
+          <img class="before" src="assets/miniatureself-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Playful</span>
+            <span class="name">/miniatureself</span>
+            <span class="note">A tiny version of you standing on your own hand.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="lego" data-cat="Playful" style="--d:0ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/lego-after.jpg" alt="/lego result" decoding="async">
+          <img class="before" src="assets/lego-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Playful</span>
+            <span class="name">/lego</span>
+            <span class="note">You and the whole street rebuilt from real LEGO bricks.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="wormseye" data-cat="Camera" style="--d:80ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/wormseye-after.jpg" alt="/wormseye result" decoding="async">
+          <img class="before" src="assets/wormseye-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Camera</span>
+            <span class="name">/wormseye</span>
+            <span class="note">Shot from the ground looking up. Giant shoes, towering you.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button>
+      <button class="card reveal" data-id="golfholepov" data-cat="Playful" style="--d:160ms">
+        <span class="shell"><span class="core">
+          <img class="after" src="assets/golfholepov-after.jpg" alt="/golfholepov result" decoding="async">
+          <img class="before" src="assets/golfholepov-before.jpg" alt="Original photo" decoding="async">
+          <span class="meta">
+            <span class="cat">Playful</span>
+            <span class="name">/golfholepov</span>
+            <span class="note">The view from inside a golf hole while you drop the ball in.</span>
+          </span>
+          <span class="open"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </span></span>
+      </button></div>
+  </section>
+
+  <section class="sec" id="help">
+    <div class="setup reveal"><div>
+      <div>
+        <span class="eyebrow"><b></b>If it does not work</span>
+        <h2>Got something <i>weird?</i></h2>
+        <ol>
+          <li>Send it again. Image results change every time, the second try is often the one.</li>
+          <li>Open the command in the library and use the full prompt instead of the slash. It spells out every detail.</li>
+          <li>Want it perfect every time? Create a Project in ChatGPT, paste this setup in its instructions and use the slash commands inside it.</li>
+        </ol>
+        <button class="cta" onclick="copyText(document.getElementById('setupText').innerText)">Copy the setup <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
+      </div>
+      <pre id="setupText">From now on, every time I send a photo together with one of the commands below, generate a new image of the person in my photo following that command's instructions exactly. Do not ask me questions, just generate the image. If I send several commands at once, combine them.
+
+Rules for every command: Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No added text or watermark unless the command asks for it, vertical 2:3 frame. Any text the command asks for must be correctly spelled.
+
+/netflix
+Create a vertical smartphone screenshot of the Netflix mobile app home screen in dark mode. The big hero poster at the top features this exact person as the lead star of a new original series: a cinematic, moody portrait of them in a dramatic setting inspired by the reference location, with film lighting. Over the poster: the small red N logo with the word SERIES, a big bold title 'THE NEXT CHAPTER' in a cinematic title font, the line 'Same person. A different story.', a small red Top 10 badge with '#1 in TV Shows Today' and the tags 'Drama · Coming of Age'. Below it a white 'Play' button and a dark grey '+ My List' button, then a 'Trending Now' row of four small poster thumbnails, each a different cinematic shot of the same person. Top bar with 'TV Shows', 'Movies', 'Categories' and a bottom navigation bar with Home, New &amp; Hot and My Netflix icons. Crisp, realistic app UI.
+
+/spotify
+Create a vertical image of a Spotify now playing card: a big rounded dark card filled with a cinematic photo of this exact person as the cover art, warm moody light and a soft glow, set in the same location as the reference. Green Spotify logo top left, three dots top right. At the bottom over a dark gradient: the song title 'I Wanna Be Yours' in bold white with the artist 'Arctic Monkeys' under it in grey, a thin progress bar with times, a green heart icon and the playback controls (shuffle, previous, a big white pause button, next). The card floats over a blurred darkened version of the same photo that fills the background. Crisp, realistic app UI.
+
+/droneview
+Recreate this exact scene as a real photograph taken by a drone hovering high above, looking almost straight down at about 75 degrees. The person stands in the same pose and the same spot, now seen from above and much smaller in the frame, and the location around them is revealed: the ground, the buildings, the pavement and the street around them, extended naturally in the same materials and colours as the original. Real drone photography, crisp detail, natural light matching the original, realistic shadows cast on the ground.
+
+/pov /wide /motionblur
+Recreate this as a real POV photograph taken with an ultra wide 14mm lens held very close to the person and slightly from above, strong wide angle distortion that makes the nearest parts look bigger, same location and a natural pose, with dynamic motion blur at the edges of the frame from a fast camera move while the person stays sharp in the centre. Energetic, raw, editorial.
+
+/camerashake /directflash
+Recreate this as a real photograph shot at night with a harsh direct on camera flash and a deliberately shaken camera with a slow shutter: the person is sharp and brightly lit by the flash with hard shadows behind them, while the background lights and surroundings smear into dynamic motion blur streaks. Same location at night, slightly tilted angle, grainy raw editorial flash photography.
+
+/cinematicphoto
+Recreate this exact scene as a cinematic film still: same person, same pose and same location, relit with low golden hour sunlight cutting through in hard warm beams that cast strong striped shadows across the background and the person, deep contrast, rich warm highlights and dark teal shadows, anamorphic lens feel, subtle film grain, like a frame from a movie.
+
+/paparazzieditorial
+Turn this into a real paparazzi editorial street photograph: the person walks confidently along a city sidewalk caught mid stride, while a crowd of photographers with big DSLR cameras and flashes surround them, some blurred out of focus in the foreground and one flash firing. Telephoto lens, shallow depth of field, daylight, candid celebrity feel, like a fashion magazine paparazzi shot.
+
+/gritty y2k fashion
+Turn this into a gritty Y2K fashion magazine cover: the person is the cover star in a close portrait with the same outfit and pose, printed on rough paper with visible halftone, pixel mosaic glitches in parts of the image, a jigsaw puzzle piece texture, scanned print grain and scratches. A huge bold masthead word 'FASHION' in a playful chunky Y2K font across the top, a few tiny cover lines on the side and a small barcode in the bottom corner. Early 2000s magazine aesthetic with saturated colours.
+
+/sza
+Recreate the concept of SZA's SOS album cover with this person: a real wide photograph where the open deep blue ocean fills the whole frame, no land and no horizon visible, and the person sits alone at the very end of a white diving board that sticks into the frame from the right, legs hanging over the water, seen from far away and slightly above. Calm dark blue water with fine ripples, soft overcast daylight, lonely and cinematic.
+
+/motiontrail
+Recreate this as a real photograph with a multiple exposure motion trail: the person is sharp in front while several fading translucent copies of them trail behind, showing the movement, as if shot with a slow shutter and a rear curtain flash.
+
+/clones
+Turn this into a single real photograph in the same location where the same person appears five times at once, as five identical clones. The clones are spread naturally through the scene at different depths: one walking towards the camera, one leaning on the wall, one sitting on the stairs, one looking straight into the lens, one looking away. Same light, same colours and same camera feel as the original, natural shadows for every clone, no visible seams.
+
+/miniatureself
+Create a real photograph of this person holding their own open hand flat in front of their chest, palm up, close to the camera. Standing on the palm is a tiny miniature version of the same person, about the height of a finger, in a relaxed pose. The hand and the miniature are in sharp focus in the foreground, and the person's real outfit fills the softly blurred background behind. Shallow depth of field, natural soft light, realistic skin texture and fabric.
+
+/lego
+Rebuild this entire photo as a real LEGO scene photographed with a macro lens. The person becomes a real LEGO minifigure with the same outfit, colours, prints, accessories and pose, and the whole environment is rebuilt from real LEGO bricks and plates in the same layout, colours and light as the original. Injection moulded ABS plastic with satin highlights, visible studs, faint mould lines and fine dust, realistic depth of field. It must look like a real photograph of a real LEGO set, keeping the same framing and camera angle as the original.
+
+/wormseye
+Recreate this as a real photograph shot from ground level with an ultra wide lens pointing up, a worm's eye view: the person towers over the camera in the same outfit and location, their shoes huge in the foreground and the sky or ceiling behind. Strong perspective.
+
+/golfholepov
+Create a real photograph taken from inside a golf hole, looking straight up out of the cup at the sky. The same person leans over the hole looking down into the lens, one hand reaching in with a golf ball, framed by the circular rim of the cup and blades of grass. Blue sky behind them, ultra wide angle, natural daylight.</pre>
+    </div></div>
+  </section>
+
+  <section class="outro reveal">
+    <span class="eyebrow"><b></b>New commands every week</span>
+    <h2>Comment <i>SLASH</i><br>on any of my videos.</h2>
+    <p>Every new command lands in this same library. Made one you like? Tag @marcelgrauu so I can see it.</p>
+    <a class="cta" href="https://instagram.com/marcelgrauu" target="_blank" rel="noopener">Follow @marcelgrauu <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+  </section>
+
+  <footer><span class="logo">marcel<i>grau</i></span><span>Prompts free to use. Results depend on the model and your photo.</span></footer>
+</main>
+
+<div class="sheet" id="sheet">
+  <button class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="panel"><div>
+    <div class="compare" id="cmp">
+      <img class="a" id="mA" alt="After"><img class="b" id="mB" alt="Before">
+      <span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+      <span class="tag tl">Before</span><span class="tag tr">After</span>
+    </div>
+    <div class="pbody">
+      <span class="cat" id="mCat"></span>
+      <h3 id="mName"></h3>
+      <p class="note" id="mNote"></p>
+      <p class="tip" id="mTip"></p>
+      <div class="prow">
+        <button class="cta" id="mCopy">Copy the command <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
+      </div>
+      <details class="fall">
+        <summary>Not working? Use the full prompt</summary>
+        <p>Paste this instead of the slash, together with your photo.</p>
+        <pre id="mPrompt"></pre>
+        <button class="chip" id="mCopyP">Copy the full prompt</button>
+      </details>
+    </div>
+  </div></div>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const DATA = [{"id": "netflix", "label": "/netflix", "cat": "Apps", "note": "You as the lead of a Netflix original. Poster, title, trending row.", "tip": "Swap THE NEXT CHAPTER for any title you want.", "prompt": "Create a vertical smartphone screenshot of the Netflix mobile app home screen in dark mode. The big hero poster at the top features this exact person as the lead star of a new original series: a cinematic, moody portrait of them in a dramatic setting inspired by the reference location, with film lighting. Over the poster: the small red N logo with the word SERIES, a big bold title 'THE NEXT CHAPTER' in a cinematic title font, the line 'Same person. A different story.', a small red Top 10 badge with '#1 in TV Shows Today' and the tags 'Drama · Coming of Age'. Below it a white 'Play' button and a dark grey '+ My List' button, then a 'Trending Now' row of four small poster thumbnails, each a different cinematic shot of the same person. Top bar with 'TV Shows', 'Movies', 'Categories' and a bottom navigation bar with Home, New & Hot and My Netflix icons. Crisp, realistic app UI. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. The photography of the person must be photorealistic. Every word correctly spelled. Vertical 2:3 frame, no watermark."}, {"id": "spotify", "label": "/spotify", "cat": "Apps", "note": "Your photo as the cover of the song playing right now.", "tip": "Swap the song and the artist for one you like.", "prompt": "Create a vertical image of a Spotify now playing card: a big rounded dark card filled with a cinematic photo of this exact person as the cover art, warm moody light and a soft glow, set in the same location as the reference. Green Spotify logo top left, three dots top right. At the bottom over a dark gradient: the song title 'I Wanna Be Yours' in bold white with the artist 'Arctic Monkeys' under it in grey, a thin progress bar with times, a green heart icon and the playback controls (shuffle, previous, a big white pause button, next). The card floats over a blurred darkened version of the same photo that fills the background. Crisp, realistic app UI. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. The photography of the person must be photorealistic. Every word correctly spelled. Vertical 2:3 frame, no watermark."}, {"id": "droneview", "label": "/droneview", "cat": "Camera", "note": "The same spot from a drone high above, you tiny in the middle.", "tip": "", "prompt": "Recreate this exact scene as a real photograph taken by a drone hovering high above, looking almost straight down at about 75 degrees. The person stands in the same pose and the same spot, now seen from above and much smaller in the frame, and the location around them is revealed: the ground, the buildings, the pavement and the street around them, extended naturally in the same materials and colours as the original. Real drone photography, crisp detail, natural light matching the original, realistic shadows cast on the ground. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "povwide", "label": "/pov /wide /motionblur", "cat": "Camera", "note": "Ultra wide lens in your face, motion blur on the edges.", "tip": "", "prompt": "Recreate this as a real POV photograph taken with an ultra wide 14mm lens held very close to the person and slightly from above, strong wide angle distortion that makes the nearest parts look bigger, same location and a natural pose, with dynamic motion blur at the edges of the frame from a fast camera move while the person stays sharp in the centre. Energetic, raw, editorial. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "camerashake", "label": "/camerashake /directflash", "cat": "Camera", "note": "Night, direct flash, shaken camera. Sharp you, smeared city.", "tip": "", "prompt": "Recreate this as a real photograph shot at night with a harsh direct on camera flash and a deliberately shaken camera with a slow shutter: the person is sharp and brightly lit by the flash with hard shadows behind them, while the background lights and surroundings smear into dynamic motion blur streaks. Same location at night, slightly tilted angle, grainy raw editorial flash photography. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "cinematicphoto", "label": "/cinematicphoto", "cat": "Editorial", "note": "Relit like a movie still. Golden beams, hard shadows.", "tip": "", "prompt": "Recreate this exact scene as a cinematic film still: same person, same pose and same location, relit with low golden hour sunlight cutting through in hard warm beams that cast strong striped shadows across the background and the person, deep contrast, rich warm highlights and dark teal shadows, anamorphic lens feel, subtle film grain, like a frame from a movie. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "paparazzieditorial", "label": "/paparazzieditorial", "cat": "Editorial", "note": "Walking out while a wall of photographers fires at you.", "tip": "", "prompt": "Turn this into a real paparazzi editorial street photograph: the person walks confidently along a city sidewalk caught mid stride, while a crowd of photographers with big DSLR cameras and flashes surround them, some blurred out of focus in the foreground and one flash firing. Telephoto lens, shallow depth of field, daylight, candid celebrity feel, like a fashion magazine paparazzi shot. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "grittyy2k", "label": "/gritty y2k fashion", "cat": "Editorial", "note": "A worn early 2000s fashion magazine with you on the cover.", "tip": "", "prompt": "Turn this into a gritty Y2K fashion magazine cover: the person is the cover star in a close portrait with the same outfit and pose, printed on rough paper with visible halftone, pixel mosaic glitches in parts of the image, a jigsaw puzzle piece texture, scanned print grain and scratches. A huge bold masthead word 'FASHION' in a playful chunky Y2K font across the top, a few tiny cover lines on the side and a small barcode in the bottom corner. Early 2000s magazine aesthetic with saturated colours. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. The photography of the person must be photorealistic. Every word correctly spelled. Vertical 2:3 frame, no watermark."}, {"id": "sza", "label": "/sza", "cat": "Iconic", "note": "The SOS cover. Alone on a diving board over open ocean.", "tip": "", "prompt": "Recreate the concept of SZA's SOS album cover with this person: a real wide photograph where the open deep blue ocean fills the whole frame, no land and no horizon visible, and the person sits alone at the very end of a white diving board that sticks into the frame from the right, legs hanging over the water, seen from far away and slightly above. Calm dark blue water with fine ripples, soft overcast daylight, lonely and cinematic. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "motiontrail", "label": "/motiontrail", "cat": "Iconic", "note": "Ghost copies of you trailing behind like a long exposure.", "tip": "", "prompt": "Recreate this as a real photograph with a multiple exposure motion trail: the person is sharp in front while several fading translucent copies of them trail behind, showing the movement, as if shot with a slow shutter and a rear curtain flash. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "clones", "label": "/clones", "cat": "Playful", "note": "Five of you in the same shot, each doing something different.", "tip": "", "prompt": "Turn this into a single real photograph in the same location where the same person appears five times at once, as five identical clones. The clones are spread naturally through the scene at different depths: one walking towards the camera, one leaning on the wall, one sitting on the stairs, one looking straight into the lens, one looking away. Same light, same colours and same camera feel as the original, natural shadows for every clone, no visible seams. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "miniatureself", "label": "/miniatureself", "cat": "Playful", "note": "A tiny version of you standing on your own hand.", "tip": "", "prompt": "Create a real photograph of this person holding their own open hand flat in front of their chest, palm up, close to the camera. Standing on the palm is a tiny miniature version of the same person, about the height of a finger, in a relaxed pose. The hand and the miniature are in sharp focus in the foreground, and the person's real outfit fills the softly blurred background behind. Shallow depth of field, natural soft light, realistic skin texture and fabric. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "lego", "label": "/lego", "cat": "Playful", "note": "You and the whole street rebuilt from real LEGO bricks.", "tip": "", "prompt": "Rebuild this entire photo as a real LEGO scene photographed with a macro lens. The person becomes a real LEGO minifigure with the same outfit, colours, prints, accessories and pose, and the whole environment is rebuilt from real LEGO bricks and plates in the same layout, colours and light as the original. Injection moulded ABS plastic with satin highlights, visible studs, faint mould lines and fine dust, realistic depth of field. It must look like a real photograph of a real LEGO set, keeping the same framing and camera angle as the original. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "wormseye", "label": "/wormseye", "cat": "Camera", "note": "Shot from the ground looking up. Giant shoes, towering you.", "tip": "", "prompt": "Recreate this as a real photograph shot from ground level with an ultra wide lens pointing up, a worm's eye view: the person towers over the camera in the same outfit and location, their shoes huge in the foreground and the sky or ceiling behind. Strong perspective. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}, {"id": "golfholepov", "label": "/golfholepov", "cat": "Playful", "note": "The view from inside a golf hole while you drop the ball in.", "tip": "", "prompt": "Create a real photograph taken from inside a golf hole, looking straight up out of the cup at the sky. The same person leans over the hole looking down into the lens, one hand reaching in with a golf ball, framed by the circular rim of the cup and blades of grass. Blue sky behind them, ultra wide angle, natural daylight. Keep the exact same person: same face, same hair, same skin tone, same outfit, same accessories and the same colours as the reference photo. Photorealistic, it must look like a real photograph and never like an illustration or a 3D render. No text, no watermark, vertical 2:3 frame."}];
+const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+
+// entrada en fer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// composer que escriu els comandos
+(function() {
+  const el = document.getElementById('typed'); const names = DATA.map(d => d.label); let i = 0;
+  function type(s, k) { el.textContent = s.slice(0, k); if (k < s.length) setTimeout(() => type(s, k + 1), 55); else setTimeout(erase, 1600); }
+  function erase() { const s = el.textContent; if (s.length > 1) { el.textContent = s.slice(0, -1); setTimeout(erase, 25); } else { i = (i + 1) % names.length; type(names[i], 1); } }
+  setTimeout(erase, 1800);
+})();
+
+// filtres i cerca
+let cat = 'All';
+function filter() {
+  const q = document.getElementById('q').value.trim().toLowerCase().replace('/', '');
+  document.querySelectorAll('.card').forEach(c => {
+    const d = byId[c.dataset.id];
+    const ok = (cat === 'All' || d.cat === cat) && (!q || (d.label + ' ' + d.note).toLowerCase().includes(q));
+    c.classList.toggle('hide', !ok);
+  });
+}
+document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on')); ch.classList.add('on'); cat = ch.dataset.cat; filter();
+});
+document.getElementById('q').oninput = filter;
+
+// copiar
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+// fitxa del comando
+const sheet = document.getElementById('sheet'); const cmp = document.getElementById('cmp');
+function openCmd(id, push) {
+  const d = byId[id]; if (!d) return;
+  document.getElementById('mA').src = 'assets/' + id + '-after.jpg';
+  document.getElementById('mB').src = 'assets/' + id + '-before.jpg';
+  document.getElementById('mCat').textContent = d.cat;
+  document.getElementById('mName').textContent = d.label;
+  document.getElementById('mNote').textContent = d.note;
+  document.getElementById('mTip').textContent = d.tip;
+  document.getElementById('mPrompt').textContent = d.prompt;
+  document.getElementById('mCopy').onclick = () => copyText(d.label);
+  document.getElementById('mCopyP').onclick = () => copyText(d.prompt);
+  document.querySelector('.fall').open = false;
+  cmp.style.setProperty('--p', '50%');
+  sheet.classList.add('on'); document.body.style.overflow = 'hidden';
+  if (push) history.replaceState(null, '', '#' + id);
+}
+function closeCmd() { sheet.classList.remove('on'); document.body.style.overflow = ''; history.replaceState(null, '', location.pathname); }
+document.querySelectorAll('.card').forEach(c => c.onclick = () => openCmd(c.dataset.id, true));
+document.getElementById('close').onclick = closeCmd;
+sheet.onclick = e => { if (e.target === sheet) closeCmd(); };
+addEventListener('keydown', e => { if (e.key === 'Escape') closeCmd(); });
+if (byId[location.hash.slice(1)]) openCmd(location.hash.slice(1), false);
+
+// comparador abans / despres
+function setP(x) { const r = cmp.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); cmp.style.setProperty('--p', p + '%'); }
+cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+</script>
+</body>
+</html>
